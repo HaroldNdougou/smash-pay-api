@@ -5,7 +5,7 @@ import { io } from "socket.io-client";
 import * as Speech from 'expo-speech';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const API_URL = 'http://172.20.10.2:3000';
+const API_URL = "https://smash-pay-api.onrender.com";
 
 export default function App() {
   const [phoneNumber, setPhoneNumber] = useState(null); // Le numéro "WhatsApp style"
@@ -49,7 +49,12 @@ export default function App() {
 
   // 3. Configuration du Socket avec le numéro dynamique
   const setupSocket = (phone) => {
-    const socket = io(API_URL);
+    const socket = io(API_URL, {
+      transports: ['websocket'],
+      forceNew: true,
+      reconnectionAttempts: 10,
+      timeout: 10000,
+    });
 
     socket.on('connect', () => {
       console.log('✅ Pro connecté:', phone);
